@@ -3,23 +3,23 @@ const router = express.Router();
 
 const {userRegister,userLogin}=require("../controllers/authController");
 
-// Using aliases to avoid naming conflicts between register and login validators
-//register validation 
+// Use aliases because both validation files export the same property names.
 const {validator:registerValidator,
     checkValidation:checkRegisterValidation}
     =require("../middleware/validateRegister");
 
-//login validation
 const{validator:loginValidator,
     checkValidation:checkLoginValidation}
     = require("../middleware/validateLogin");
 
 
+// Register flow: validate the body, then run the controller.
 router.post("/register",
     registerValidator,
     checkRegisterValidation,
     userRegister)
 
+// Login flow: validate the body, then run the controller.
 router.post("/login",
     loginValidator,
     checkLoginValidation,

@@ -1,5 +1,6 @@
 const jwt = require("jsonwebtoken");
 
+// Check that the request contains a valid Bearer token.
 const authenticate =  (req, res, next) => {
 
     try {
@@ -12,12 +13,14 @@ const authenticate =  (req, res, next) => {
                 message: "Access token required"
             })
         }
-        //token 
+        // A header looks like: "Bearer eyJ...".
+        // Remove "Bearer " and keep only the token value.
         const token = authHeader.split(" ")[1];
 
-        //jwt verify
+        // Verify the token signature and expiration time.
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
+        // Make the token data available to the next middleware or route.
         req.user = decoded;
         next();
 

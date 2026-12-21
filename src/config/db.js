@@ -1,5 +1,7 @@
 const mongoose = require("mongoose");
 
+// Open the MongoDB connection using the URI stored in the environment.
+// This function is called before the HTTP server starts.
 const connectDB = async () => {
   try {
     await mongoose.connect(process.env.MONGO_URI);
